@@ -19,7 +19,8 @@ body {
     font-family: 'Roboto', sans-serif;
     color: var(--text-color);
     line-height: 1.6;
-    background-color: #fff;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
 }
 
 .container {
@@ -31,7 +32,7 @@ body {
 /* Header */
 header {
     background-color: #fff;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     position: sticky;
     top: 0;
     z-index: 100;
@@ -50,10 +51,21 @@ header .container {
     letter-spacing: -0.5px;
 }
 
-.g-blue { color: var(--google-blue); }
-.g-red { color: var(--google-red); }
-.g-yellow { color: var(--google-yellow); }
-.g-green { color: var(--google-green); }
+.g-blue {
+    color: var(--google-blue);
+}
+
+.g-red {
+    color: var(--google-red);
+}
+
+.g-yellow {
+    color: var(--google-yellow);
+}
+
+.g-green {
+    color: var(--google-green);
+}
 
 nav ul {
     list-style: none;
@@ -133,7 +145,7 @@ nav a:hover {
 }
 
 .search-bar input:focus {
-    box-shadow: 0 1px 6px rgba(32,33,36,0.28);
+    box-shadow: 0 1px 6px rgba(32, 33, 36, 0.28);
     border-color: transparent;
 }
 
@@ -153,7 +165,7 @@ nav a:hover {
 }
 
 .talk-card:hover {
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     transform: translateY(-2px);
 }
 
@@ -175,7 +187,8 @@ nav a:hover {
 }
 
 .break-card {
-    background-color: #fff8e1; /* Light yellow background for breaks */
+    background-color: #fff8e1;
+    /* Light yellow background for breaks */
     border-color: #ffe082;
 }
 
@@ -237,13 +250,43 @@ nav a:hover {
 }
 
 /* Category Colors */
-.keynote { background-color: #e8f0fe; color: #1967d2; }
-.infrastructure { background-color: #e6f4ea; color: #137333; }
-.data { background-color: #fce8e6; color: #c5221f; }
-.serverless { background-color: #fef7e0; color: #ea8600; }
-.ai\/ml { background-color: #f3e8fd; color: #9334e6; } /* Escaped logic handled in JS/HTML if needed, relying on simple string matching here */
-.security { background-color: #e8f0fe; color: #1967d2; }
-.app { background-color: #e6f4ea; color: #137333; } /* Partial match handling */
+.keynote {
+    background-color: #e8f0fe;
+    color: #1967d2;
+}
+
+.infrastructure {
+    background-color: #e6f4ea;
+    color: #137333;
+}
+
+.data {
+    background-color: #fce8e6;
+    color: #c5221f;
+}
+
+.serverless {
+    background-color: #fef7e0;
+    color: #ea8600;
+}
+
+.ai\/ml {
+    background-color: #f3e8fd;
+    color: #9334e6;
+}
+
+/* Escaped logic handled in JS/HTML if needed, relying on simple string matching here */
+.security {
+    background-color: #e8f0fe;
+    color: #1967d2;
+}
+
+.app {
+    background-color: #e6f4ea;
+    color: #137333;
+}
+
+/* Partial match handling */
 
 /* Footer */
 footer {
@@ -259,7 +302,7 @@ footer {
     .talk-card {
         flex-direction: column;
     }
-    
+
     .time-column {
         min-width: unset;
         width: 100%;
@@ -267,9 +310,29 @@ footer {
         border-right: none;
         border-bottom: 1px solid var(--gray-200);
     }
-    
+
     .event-info {
         flex-direction: column;
         gap: 1rem;
     }
+}
+
+/* Buttons */
+.btn-register {
+    display: inline-block;
+    background-color: var(--google-blue);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 500;
+    margin-top: 2rem;
+    transition: background-color 0.2s, transform 0.2s;
+    box-shadow: 0 2px 6px rgba(66, 133, 244, 0.3);
+}
+
+.btn-register:hover {
+    background-color: #3367d6;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(66, 133, 244, 0.4);
 }
