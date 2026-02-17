@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <h1>Welcome to Google Cloud Day 2026</h1>
+        <p class="subtitle">Innovate, Build, and Transform</p>
+        <div class="event-info">
+            <div class="info-item">
+                <span class="icon">📅</span>
+                <span>{{ date }}</span>
+            </div>
+            <div class="info-item">
+                <span class="icon">📍</span>
+                <span>{{ location }}</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="schedule" class="schedule-section">
+    <div class="container">
+        <h2>Conference Schedule</h2>
+
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search talks, speakers, or categories...">
+        </div>
+
+        <div class="timeline" id="scheduleList">
+            {% for talk in talks %}
+            <div class="talk-card {% if talk.category == 'Break' %}break-card{% endif %}"
+                data-category="{{ talk.category }}">
+                <div class="time-column">
+                    <span class="time">{{ talk.time }}</span>
+                </div>
+                <div class="details-column">
+                    <div class="meta">
+                        <span class="badge {{ talk.category|lower }}">{{ talk.category }}</span>
+                    </div>
+                    <h3 class="talk-title">{{ talk.title }}</h3>
+                    <p class="description">{{ talk.description }}</p>
+                    {% if talk.speakers %}
+                    <div class="speakers">
+                        {% for speaker in talk.speakers %}
+                        <a href="{{ speaker.linkedin }}" target="_blank" class="speaker">
+                            <span class="speaker-name">{{ speaker.first_name }} {{ speaker.last_name }}</span>
+                            <span class="speaker-role">{{ speaker.role }}</span>
+                        </a>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div id="noResults" style="display: none; text-align: center; margin-top: 2rem;">
+            <p>No talks found matching your search.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}
